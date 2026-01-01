@@ -17,7 +17,11 @@ public class Customer {
     private Long id;
     private String name;
     private String email;
-    @OneToMany(mappedBy = "customer")
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER) // EAGER Pour eviter les problems de chargement
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<BankAccount> bankAccounts;
+
+    // --- Pour Telegam ---
+    @Column(unique = true)
+    private Long idTelegram;
 }
